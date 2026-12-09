@@ -1,1 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LedgerView | Checker workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="login-layout" id="login-screen">
+      <div class="login-intro">
+        <div class="brand"><span class="brand-mark">L</span><span>LedgerView</span></div>
+        <div class="intro-content">
+          <span class="eyebrow light">FINANCIAL REVIEW WORKSPACE</span>
+          <h1>Clarity in every<br>account.</h1>
+          <p>A simple space to review client balances, movements, and the details behind the numbers.</p>
+          <div class="intro-rule"></div>
+          <span class="intro-foot">YOUR CHECKER WORKSPACE</span>
+        </div>
+        <div class="intro-bottom">A clearer view of your financial data.</div>
+      </div>
+      <div class="login-side">
+        <div class="login-card">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2>Sign in to your account</h2>
+          <p class="muted">Enter your details to access the checker workspace.</p>
+          <form id="login-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" placeholder="Enter your username" required>
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="form-error" id="login-error" role="alert"></p>
+            <button class="primary-button" type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
+          </form>
+          <p class="demo-note">Demo access only. Credentials and data are stored in this browser application and are not secure.</p>
+        </div>
+        <div class="login-footer">LedgerView &nbsp; / &nbsp; Checker access</div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace" hidden>
+      <header class="topbar">
+        <div class="brand dark-brand"><span class="brand-mark">L</span><span>LedgerView</span><span class="brand-divider"></span><span class="brand-caption">CHECKER WORKSPACE</span></div>
+        <div class="user-area"><span class="avatar">C</span><span class="user-name">Checker <small>Read-only access</small></span><button class="text-button" id="logout" type="button">Sign out</button></div>
+      </header>
+      <div class="workspace-body">
+        <div class="breadcrumb">Workspace <span>/</span> Client balances</div>
+        <div class="page-heading">
+          <div><span class="eyebrow">OVERVIEW</span><h1>Client balances</h1><p class="muted">Review account balances and movements by client.</p></div>
+          <span class="access-badge"><span></span> Checker view</span>
+        </div>
+        <section class="filter-card" aria-labelledby="filter-title">
+          <div><h2 id="filter-title">Select a client</h2><p class="muted">Choose a client to view their account records.</p></div>
+          <div class="select-wrap"><label for="client">CLIENT</label><select id="client"><option value="a">Client A</option><option value="b">Client B</option></select></div>
+        </section>
+        <div class="section-heading">
+          <div><span class="eyebrow">ACCOUNT DETAILS</span><h2>Balance records</h2><p class="muted">Showing records for <strong id="client-name">Client A</strong></p></div>
+          <span class="record-count" id="record-count"></span>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Entity ID</th><th>Entity name</th><th>GL account</th><th>Account description</th><th>Currency</th><th>Period</th><th class="numeric">Opening balance</th><th class="numeric">Debit movement</th><th class="numeric">Credit movement</th><th class="numeric">Closing balance</th></tr></thead>
+              <tbody id="records"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span>Account balances &middot; Read-only</span><span>Demo data</span></div>
+        </div>
+        <p class="workspace-note">Values are displayed in their respective account currency.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
 
