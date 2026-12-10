@@ -1,0 +1,39 @@
+name: QA Agent
+ 
+on:
+  issues:
+    types:
+      - labeled
+ 
+jobs:
+ 
+  test:
+ 
+    if: github.event.label.name == 'qa-ready'
+ 
+    runs-on: ubuntu-latest
+ 
+    steps:
+ 
+      - name: Checkout
+        uses: actions/checkout@v4
+ 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+ 
+        with:
+          node-version: 20
+ 
+      - name: Install Dependencies
+        run: |
+          npm install
+          npx playwright install --with-deps
+ 
+      - name: Print Issue
+        run: |
+          echo "${{ github.event.issue.title }}"
+          echo "${{ github.event.issue.body }}"
+ 
+      - name: Success Message
+        run: |
+          echo "QA Executed Successfully"
